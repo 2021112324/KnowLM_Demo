@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>LangExtract 可视化结果</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .text-container {
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin: 20px 0;
+            line-height: 1.6;
+            position: relative;
+        }
+        .highlight {
+            background-color: yellow;
+            border-bottom: 2px solid orange;
+            padding: 2px 4px;
+            margin: 0 2px;
+        }
+        .emotion { background-color: #ffcccc; }
+        .character { background-color: #ccffcc; }
+        .relationship { background-color: #ccccff; }
+        .extraction-list {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .extraction-item {
+            margin: 10px 0;
+            padding: 10px;
+            border-left: 3px solid #4285f4;
+            background-color: #f9f9f9;
+        }
+        .extraction-class {
+            font-weight: bold;
+            color: #4285f4;
+        }
+        .extraction-text {
+            font-family: monospace;
+            background-color: #f0f0f0;
+            padding: 2px 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>LangExtract 提取结果可视化</h1>
+
+    <div class="text-container">
+        <h2>原文本</h2>
+        <p id="source-text">典型案例
+苏某，中共党员，某大学法学院副教授，法制史教师，因其幽默风趣、知识丰富，颇受学生敬重和欢迎。在课堂教学中，苏某经常言语出格，多次调侃、讽刺党的领导，声称西方体制才是“民主灯塔”，“社会主义和共产主义只是口号，与宗教信仰并无本质区别”。</p>
+    </div>
+
+    <div class="extraction-list">
+        <h2>提取的实体</h2>
+        
+                <div class="extraction-item">
+                    <div class="extraction-class">类别: 案件</div>
+                    <div class="extraction-text">文本: 苏某调侃讽刺党的领导案</div>
+                    <div>属性:<ul>                <li><strong>涉案人员:</strong> 苏某</li>                <li><strong>案件类型:</strong> 违反政治纪律案件</li>                <li><strong>处理结果:</strong> 党内严重警告处分，取消当年评优资格</li>            </ul></div>        </div>
+                <div class="extraction-item">
+                    <div class="extraction-class">类别: 主体</div>
+                    <div class="extraction-text">文本: 苏某</div>
+                    <div>属性:<ul>                <li><strong>主体类型:</strong> 党员</li>                <li><strong>身份信息:</strong> 中共党员，某大学法学院副教授，法制史教师</li>            </ul></div>        </div>
+                <div class="extraction-item">
+                    <div class="extraction-class">类别: 关系</div>
+                    <div class="extraction-text">文本: 苏某因违反政治纪律被处分</div>
+                    <div>属性:<ul>                <li><strong>主体:</strong> 苏某</li>                <li><strong>谓词:</strong> 涉及</li>                <li><strong>客体:</strong> 违反政治纪律案件</li>            </ul></div>        </div>
+    </div>
+
+    <script>
+        // 高亮显示功能
+        function highlightText() {
+            const textElement = document.getElementById('source-text');
+            const originalText = textElement.textContent;
+            let highlightedText = originalText;
+
+            // 按长度降序排列实体，避免短匹配覆盖长匹配
+            const extractions = [{"extraction_class": "案件", "extraction_text": "苏某调侃讽刺党的领导案", "char_interval": null, "_token_interval": null, "alignment_status": null, "extraction_index": 1, "group_index": 0, "description": null, "attributes": {"涉案人员": "苏某", "案件类型": "违反政治纪律案件", "处理结果": "党内严重警告处分，取消当年评优资格"}}, {"extraction_class": "主体", "extraction_text": "苏某", "char_interval": null, "_token_interval": null, "alignment_status": null, "extraction_index": 2, "group_index": 1, "description": null, "attributes": {"主体类型": "党员", "身份信息": "中共党员，某大学法学院副教授，法制史教师"}}, {"extraction_class": "关系", "extraction_text": "苏某因违反政治纪律被处分", "char_interval": null, "_token_interval": null, "alignment_status": null, "extraction_index": 3, "group_index": 2, "description": null, "attributes": {"主体": "苏某", "谓词": "涉及", "客体": "违反政治纪律案件"}}];
+            extractions.sort((a, b) => b.extraction_text.length - a.extraction_text.length);
+
+            // 为每个实体添加高亮
+            extractions.forEach(extraction => {
+                const searchText = extraction.extraction_text;
+                const className = extraction.extraction_class;
+                const regex = new RegExp('(' + searchText.replace(/[.*+?^${}()|[\\]\\$]/g, '\\$&') + ')', 'g');
+                highlightedText = highlightedText.replace(regex,
+                    `<span class="highlight ${className}" title="${className}: ${extraction.extraction_text}">$1</span>`);
+            });
+
+            textElement.innerHTML = highlightedText;
+        }
+
+        // 页面加载完成后执行高亮
+        document.addEventListener('DOMContentLoaded', highlightText);
+    </script>
+</body>
+</html>

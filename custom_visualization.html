@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>LangExtract 可视化结果</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .text-container { 
+            border: 1px solid #ccc; 
+            padding: 20px; 
+            margin: 20px 0; 
+            line-height: 1.6;
+            position: relative;
+        }
+        .highlight {
+            background-color: yellow;
+            border-bottom: 2px solid orange;
+            padding: 2px 4px;
+            margin: 0 2px;
+        }
+        .emotion { background-color: #ffcccc; }
+        .character { background-color: #ccffcc; }
+        .relationship { background-color: #ccccff; }
+        .extraction-list {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .extraction-item {
+            margin: 10px 0;
+            padding: 10px;
+            border-left: 3px solid #4285f4;
+            background-color: #f9f9f9;
+        }
+        .extraction-class {
+            font-weight: bold;
+            color: #4285f4;
+        }
+        .extraction-text {
+            font-family: monospace;
+            background-color: #f0f0f0;
+            padding: 2px 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>LangExtract 提取结果可视化</h1>
+
+    <div class="text-container">
+        <h2>原文本</h2>
+        <p id="source-text">罗密欧说：多么美好的夜晚！朱丽叶就像天上的月亮。</p>
+    </div>
+
+    <div class="extraction-list">
+        <h2>提取的实体</h2>
+
+        <div class="extraction-item">
+            <div class="extraction-class">类别: 角色</div>
+            <div class="extraction-text">文本: 罗密欧</div>
+            <div>属性:<ul>                <li><strong>角色:</strong> 说话者</li>            </ul></div>        </div>
+        <div class="extraction-item">
+            <div class="extraction-class">类别: 情感</div>
+            <div class="extraction-text">文本: 多么美好的夜晚！</div>
+            <div>属性:<ul>                <li><strong>情感:</strong> 喜悦</li>            </ul></div>        </div>
+        <div class="extraction-item">
+            <div class="extraction-class">类别: 关系</div>
+            <div class="extraction-text">文本: 朱丽叶就像天上的月亮。</div>
+            <div>属性:<ul>                <li><strong>主语:</strong> 朱丽叶</li>                <li><strong>谓语:</strong> 像</li>                <li><strong>宾语:</strong> 天上的月亮</li>            </ul></div>        </div>
+    </div>
+
+    <script>
+        // 高亮显示功能
+        function highlightText() {
+            const textElement = document.getElementById('source-text');
+            const originalText = textElement.textContent;
+            let highlightedText = originalText;
+
+            // 按长度降序排列实体，避免短匹配覆盖长匹配
+            const extractions = [{"extraction_class": "角色", "extraction_text": "罗密欧", "char_interval": null, "alignment_status": null, "extraction_index": 1, "group_index": 0, "description": null, "attributes": {"角色": "说话者"}}, {"extraction_class": "情感", "extraction_text": "多么美好的夜晚！", "char_interval": null, "alignment_status": null, "extraction_index": 2, "group_index": 1, "description": null, "attributes": {"情感": "喜悦"}}, {"extraction_class": "关系", "extraction_text": "朱丽叶就像天上的月亮。", "char_interval": null, "alignment_status": null, "extraction_index": 3, "group_index": 2, "description": null, "attributes": {"主语": "朱丽叶", "谓语": "像", "宾语": "天上的月亮"}}];
+            extractions.sort((a, b) => b.extraction_text.length - a.extraction_text.length);
+
+            // 为每个实体添加高亮
+            extractions.forEach(extraction => {
+                const searchText = extraction.extraction_text;
+                const className = extraction.extraction_class;
+                const regex = new RegExp('(' + searchText.replace(/[.*+?^${}()|[\]\$]/g, '\$&') + ')', 'g');
+                highlightedText = highlightedText.replace(regex, 
+                    `<span class="highlight ${className}" title="${className}: ${extraction.extraction_text}">$1</span>`);
+            });
+
+            textElement.innerHTML = highlightedText;
+        }
+
+        // 页面加载完成后执行高亮
+        document.addEventListener('DOMContentLoaded', highlightText);
+    </script>
+</body>
+</html>

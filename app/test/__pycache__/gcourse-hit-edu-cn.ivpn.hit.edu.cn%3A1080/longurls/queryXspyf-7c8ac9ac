@@ -1,0 +1,1410 @@
+
+
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title>研究生教务管理系统</title><script src=/sf-webproxy/api/vpn-config></script><script src=/sf-webproxy/resource/web_proxy.js?v=1.4.9></script><script src=/sf-webproxy/resource/postMessage.js></script>
+        
+
+<link href="/resources/style/yjsjw/blue/css/zTreeStyle.css" rel="stylesheet" type="text/css" />
+<link href="/resources/style/yjsjw/blue/css/top.css" rel="stylesheet" type="text/css" />
+<link href="/resources/style/yjsjw/blue/css/style.css" rel="stylesheet" type="text/css" />
+<link href="/resources/style/yjsjw/blue/css/left.css" rel="stylesheet" type="text/css" />
+<link href="/resources/style/yjsjw/blue/css/content.css" rel="stylesheet" type="text/css" />
+<link href="/resources/style/yjsjw/blue/css/pageTag.css" rel="stylesheet" type="text/css" />
+<!--  -->
+<link href="/resources/js/zTree_v3/css/zTreeStyle/zTreeStyle.css" rel="stylesheet" type="text/css" />
+<link href="/resources/js/treetable/stylesheets/jquery.treeTable.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="/resources/js/common/jquery.min.js"></script>
+<script type="text/javascript" src="/resources/js/common/modalpopup.js"></script>
+<script type="text/javascript" src="/resources/js/jquery/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" src="/resources/js/jquery/jquery.form.2.36.js" ></script>
+<script type="text/javascript" src="/resources/js/zTree_v3/js/jquery.ztree.core-3.5.js"></script>
+<script type="text/javascript" src="/resources/js/zTree_v3/js/jquery.ztree.excheck-3.5.js"></script>
+<script type="text/javascript" src="/resources/js/zTree_v3/js/jquery.ztree.exedit.js"></script>
+<script type="text/javascript" src="/resources/js/treetable/javascripts/jquery.treeTable.js"></script>
+<script type="text/javascript" src="/resources/js/treetable/treeTable-my.js"></script>
+<script type="text/javascript" src="/resources/js/My97DatePicker/WdatePicker.js"></script>
+<script type="text/javascript" src="/resources/js/common/jqcheckBox.js"></script>
+<script type="text/javascript" src="/resources/js/common/validator.js" ></script>
+<script type="text/javascript" src="/resources/js/common/Action.js"></script>
+<script type="text/javascript" src="/resources/js/common/RequestParam.js"></script>
+<script src="/resources/js/sweetalert2/sweetalert2.min.js"></script>
+<link rel="stylesheet" type="text/css" href="/resources/js/sweetalert2/sweetalert2.min.css">
+<script src="/resources/js/sweetalert2/es6-promise.auto.min.js"></script>
+<script type="text/javascript" >
+$.ajaxSetup({timeout:8000});
+var g_path = '';
+function setIframeHeight(id){
+    var wHeight =(window.innerHeight || (window.document.documentElement.clientHeight || window.document.body.clientHeight));
+	    var wWidth = (window.innerWidth || (window.document.documentElement.clientWidth || window.document.body.clientWidth));
+    wHeight=(wHeight*0.7);
+    wWidth=(wWidth*0.7);
+    $('#'+id).animate({
+        'width':(wWidth)+'px'
+        ,'height':(wHeight)+'px'
+    });
+    $('#'+id).parents('.modal-dialog').animate({
+    	'width':(wWidth+30)+'px'
+   });
+    return false
+}
+</script>
+<script type="text/javascript">
+//注册键盘事件
+// document.onkeydown = function(e) {
+// 	//捕捉回车事件
+// 	var ev = (typeof event!= 'undefined') ? window.event : e;
+// 	if(ev.keyCode == 13) {
+// 		return false;
+// 	}
+// }
+function nullToString(v) {
+    if(v==null){
+        return "";
+    }else {
+        return v;
+    }
+}
+</script>
+<script type="text/javascript">
+
+		  $(document).ready(function(){
+				// 监听table中数据行双击事件
+			        $('.bot_line tr').click(function(){
+			            $('.bot_line tr').removeClass('selected');
+			            $(this).addClass('selected');
+			        });
+				});
+</script>
+
+            <style type="text/css">
+                html, body { height:100%; }
+                .Contentbox { width:100%; min-height:100%;height:auto }
+                *html .Contentbox { height:100% }
+            </style>
+            <script type="text/javascript" src="/resources/js/common/modalpopup.js"></script>
+        <script type="text/javascript" src="/resources/js/jquery/jquery-1.7.2.min.js"></script>
+        <script type="text/javascript" src="/resources/js/common/jqcheckBox.js"></script>
+        <script type="text/javascript" src="/resources/js/common/validator.js"></script>
+        <script type="text/javascript" src="/resources/js/common/jquery.ztree.core-3.1.js"></script>
+        <script type="text/javascript" src="/resources/js/common/jquery.ztree.excheck-3.1.js"></script>
+        <script type="text/javascript" src="/resources/js/jquery/jquery.form.2.36.js"></script>
+        <script type="text/javascript" src="/resources/js/My97DatePicker/WdatePicker.js"></script>
+        <script type="text/javascript" src="/resources/js/common/tab.js"></script>
+        <script type="text/javascript">
+
+
+            function ceshi() {
+                document.addOrUpdfrom.action = '/dsxxb/addOrUpdDsxxb';
+                $("#sfjzds").val($("#sfjzds1").attr("checked") == "checked" ? "1" : "0");
+                $("#sfgjpyzcy").val($("#sfgjpyzcy1").attr("checked") == "checked" ? "1" : "0");
+                $("#sfljxztpjs").val($("#sfljxztpjs1").attr("checked") == "checked" ? "1" : "0");
+                $("#sfsxwwyhcy").val($("#sfsxwwyhcy1").attr("checked") == "checked" ? "1" : "0");
+                $('#addOrUpdfrom').ajaxSubmit(function (r) {
+                    alert("保存成功！");
+                }
+                );
+            }
+
+            // 查询学生培养方案
+            function queryXspyfa(url) {
+                proxyLoc(window.location).href = url;
+            }
+
+
+          //使用部门分配
+        	function openTabs(url,pd){
+        	  if(pd=="1"){
+        		  document.getElementById("pyfakcnei").style.display="none";
+        		  document.getElementById("pyfakcwai").style.display="block";
+        	  }else{
+        		  document.getElementById("pyfakcnei").style.display="block";  
+        		  document.getElementById("pyfakcwai").style.display="none";
+        		  
+        	  }               
+//         		document.getElementById("iframename").src= url;
+        		
+        		document.queryformfan.action=url;
+    			document.queryformfan.submit();
+        	}
+        	$(function () {
+            	$(".Menubox ul li").click(function () {
+        		//  alert("debug");
+                $(this).addClass("hover").siblings().removeClass("hover");
+                        });
+            });
+
+        	 // 选择课程
+            function selectKcForwb() {
+            	 $('#kcdmlist').val('');
+            	 $("#stuDiv").html('');
+        		 var pyfaid=$("#pyfaid").val();
+        		 var xh=$("#xh").val();
+                Validator.ClearForm('xzkcform');
+                $("#divtab").find("input[type='text']").val('');
+                $("#divtab").find("select").val('');
+                var src = "/fakcb/selectFakcbForwb?pyfaid=" + pyfaid + "&xh=" + xh;
+                $("#xzkclist").attr("src", src);
+
+                $("#_save").attr("href","javascript:saveForwb();");
+
+                BOX_show('xzkcDiv');
+            }
+
+
+         // 取消
+            function onClear() {
+                BOX_remove('xzkcDiv');
+            }
+            //保存
+            function saveForwb() {
+             	swal({
+             	    title: "您确定要保存选中的课程吗？",
+             	    type: "warning",
+             	    showCancelButton: true,
+             	    closeOnConfirm: false,
+             	    cancelButtonText:'取消',
+             	    confirmButtonText: "确认",
+             	    confirmButtonColor: "#ec6c62"
+             	}).then(function(isConfirm) {
+             		 if (isConfirm.value==true) {
+				if(confirm("您确定要保存选中的课程吗？") == true){ 
+					$.ajaxSettings.async = false;
+                	BOX_show1('loading');
+                document.xzkcform.action = '/xspyfakcb/addOrUpdXspyfakcbForwb';
+                $("#xzkcform").ajaxSubmit(function (r) {
+                 	swal({
+                      	 title: "请稍候...",
+                      	 type: "info",
+                      	 showCancelButton:false,
+                      	 showConfirmButton:false,
+                      });
+
+                	var src="/xspyfakcb/queryXspyfawai";
+                	 document.xzkcform.action = '/xspyfakcb/queryXspyfabxinzd?src='+src;
+                     document.xzkcform.submit();
+
+                });
+				}
+             		 }else{
+             			 swal("已取消操作!", "", "error");
+             		 }
+             		});
+            }
+
+
+            //删除选择的学生
+            function onDelXzxs(kcdm) {
+                var StrAll = "," + $('#kcdmlist').val() + ",";
+                StrAll = StrAll.replace("," + kcdm + ",", ",");
+                StrAll = StrAll.substring(1, StrAll.length - 1);
+                if (StrAll == ",") {
+                    StrAll = "";
+                    $("#stuDiv").html("<span id='msg_span' class='FONT16 gray'></span>");
+                }
+                $('#kcdmlist').val(StrAll);
+                $('#stu_' + kcdm).remove();
+            }
+
+            function queryXspyfakcb() {
+                 document.getElementById("iframename").src= '/xspyfakcb/queryXspyfawai';
+                 onClear();
+            }
+            function queryXspyfakcbwsc() {
+                document.getElementById("iframename").src= '/xspyfakcb/queryXspyfawai';
+
+           }
+            function queryXspyfakcbnsc() {
+             	 BOX_show('loading');
+            	var kcdmmcbc=$("#kcdmmc").val();
+           		$("#kcdmmcbc").val(kcdmmcbc);
+           		var kclbssbc=$("#kclbss").val();
+           		$("#kclbssbc").val(kclbssbc);
+           		var mkmcbc=$("#mkmc").val();
+           		$("#mkmcbc").val(mkmcbc);
+           		var sfbxbc=$("#sfbx").val();
+           		$("#sfbxbc").val(sfbxbc);
+           		var sfczkcbc=$("#sfczkc").val();
+           		$("#sfczkcbc").val(sfczkcbc);
+            	 document.xzkcform.action = '/xspyfakcb/queryXspyfabxinzd';
+                 document.xzkcform.submit();
+           }
+
+            function queryXspyfakcbnscwai() {
+//             	swal({
+//                  	 title: "请稍候...",
+//                  	 type: "info",
+//                  	 showCancelButton:false,
+//                  	 showConfirmButton:false,
+//                  });
+            	BOX_show('loading');
+            	var src="/xspyfakcb/queryXspyfawai";
+            	 document.xzkcform.action = '/xspyfakcb/queryXspyfabxinzd?src='+src;
+                 document.xzkcform.submit();
+          }
+
+
+            // 提交申请
+            function proZgsq(xh, pyfaid) {
+            	if(confirm("您确定要执行此操作么？") == true){
+            		$.ajaxSettings.async = false;
+//             	swal({
+//             	    title: "确定要提交么?提交后将不可修改",
+//             	    type: "warning",
+//             	    showCancelButton: true,
+//             	    closeOnConfirm: false,
+//             	    cancelButtonText:'取消',
+//             	    confirmButtonText: "确认",
+//             	    confirmButtonColor: "#ec6c62"
+//             	}).then(function(isConfirm) {
+//             		 if (isConfirm.value==true) {
+
+
+//                alert(xh + ":" + pyfaid);
+                var url = "/xspyfakcb/shXspyfa";
+	                $.post(url, {pyfaid: pyfaid, xh: xh}, function (result) {
+	                    if (result == 'success') {
+	                        document.proform.action = "/xspyfakcb/proZgsq?xh=" + xh;
+	                        $("#proform").ajaxSubmit(function (result) {
+	                            if (result) {
+
+// 	                                document.proform.submit();
+// 	                                window.parent.setClass($("#one4", window.parent.document));
+	                                swal( {title:"申请成功！",
+		                    type:"success",
+		                    showCancelButton:false,
+		                    confirmButtonColor:"#DD6B55",
+		                    confirmButtonText:"OK",
+		                    closeOnConfirm:true,
+		                    closeOnCancel:false
+		                    }).then(function(isConfirm) {
+		                   	 if (isConfirm.value==true) {
+		                   		queryXspyfakcbnsc();
+                              }})
+// 	                                swal("申请成功！", "", "success");
+// 	                                queryXspyfakcbnsc();
+	                            } else {
+	                            	swal("申请失败，请联系管理员！", "", "error");
+	                            }
+	                        });
+	                    }else if(result == 'cuwu'){
+	                    	swal("申请失败，请联系管理员！", "", "error");
+	                    }else {
+							 var arr = new Array();
+							 arr = result.split("@");
+// 		                     document.getElementById("bxyqSx").style.color="#000000";
+// 		                     document.getElementById("bxyqSx1").style.display = 'none';
+// 		                     document.getElementById("bxyqXx").style.color="#000000";
+// 		                     document.getElementById("bxyqXx1").style.display = 'none';
+		                     document.getElementById("zxfyq").style.color="#000000";
+		                     document.getElementById("zxfyq1").style.display = 'none';
+// 		                     document.getElementById("xfyqSx").style.color="#000000";
+// 		                     document.getElementById("xfyqSx1").style.display = 'none';
+// 		                     document.getElementById("xfyqXx").style.color="#000000";
+// 		                     document.getElementById("xfyqXx1").style.display = 'none';
+		                     document.getElementById("mkyqSx").style.color="#000000";
+		                     document.getElementById("mkyqSx1").style.display = 'none';
+		                     document.getElementById("mkyqXx").style.color="#000000";
+		                     document.getElementById("mkyqXx1").style.display = 'none';
+
+		                     for(var i=0;i<$("span[id^='kclbxfyq_']").length;i++){
+		                    	 $("span[id^='kclbxfyq_']")[i].style.display = 'none';
+		                     }
+		                     for(var i=0;i<$("td[id^='kclbxfyq_']").length;i++){
+		                    	 $("td[id^='kclbxfyq_']")[i].style.color="#000000";
+		                     }
+
+			                 if(arr[1]=='*1'){
+			                        document.getElementById(arr[0]).style.color="#FF0000";
+			                        swal("必选模块“门次学分关系”设置为【且】，该模块不满足要求! ", "", "warning");
+			               	 }else if(arr[1]=='*2'){
+			               		    document.getElementById(arr[0]).style.color="#FF0000";
+			               		    if(arr[2]=='100000'){
+			               		    	swal("必选模块“门次学分关系”设置为【或】，但学分要求未设置，必须满足门次要求!", "", "warning");
+			               		    }else if(arr[3]=='100000'){
+			               		    	swal("必选模块“门次学分关系”设置为【或】，但门次要求未设置，必须满足学分要求!", "", "warning");
+			               		    }else{
+			               		     swal("必选模块“门次学分关系”设置为【或】，该模块不满足要求!", "", "warning");
+			               		    }
+			               		
+			                 }else if(arr[1]=='*3'){
+// 			                	 alert(arr[0]);
+			               		    document.getElementById(arr[0]).style.color="#FF0000";
+			               		 swal("必选模块中的必选课程，未全部选完，该模块不满足要求!", "", "warning");
+			               	 }else if(arr[1]=='*4'){
+// 			               		    document.getElementById(arr[0]).style.color="#FF0000";
+			               		 swal("方案课程中的必选课程，未全部选完，不满足要求!", "", "warning");
+			               	 }else{
+			               		   document.getElementById(arr[0]).style.color="#FF0000";
+		                    	   document.getElementById(arr[0]+"1").style.display = 'block';
+		                    	   document.getElementById(arr[0]).focus();
+		                    	   swal("不符合培养方案要求！请查看！", "", "warning");
+			              	}
+	                    }
+	                });
+//                 }else{
+//            		 swal("已取消提交!", "", "error");
+//            	 }
+//            	});
+            	}
+            	}
+
+
+            function ckshzt(xh, pyfaid) {
+            	document.getElementById("xzkclist1").src=  "/xspyfakcb/queryXspyfaShbz1?xh="+xh+"&pyfaid="+pyfaid;
+            	BOX_show('xzkcDiv1');
+
+//                 document.proform.submit();
+          }
+
+          //展开和隐藏搜索条件
+            function showdivyj(targetid,objN){
+                var target=document.getElementById(targetid);
+                var clicktext=document.getElementById(objN)
+                      if (target.style.display=="block"){
+                          target.style.display="none";
+                          clicktext.innerHTML ="显示研究方向";
+                          $("#sfzksstj").val('0');
+                      } else {
+                          target.style.display="block";
+                          clicktext.innerHTML ="隐藏研究方向";
+                          $("#sfzksstj").val('1');
+                      }
+            }
+
+            //展开和隐藏搜索条件
+            function showdivkc(targetid,objN){
+                var target=document.getElementById(targetid);
+                var clicktext=document.getElementById(objN)
+                      if (target.style.display=="block"){
+                          target.style.display="none";
+                          clicktext.innerHTML ="显示方案课程（注：点击课程名称可查看该课程的课程内容简介）";
+                          $("#sfzksstj").val('0');
+                      } else {
+                          target.style.display="block";
+                          clicktext.innerHTML ="隐藏方案课程（注：点击课程名称可查看该课程的课程内容简介）";
+                          $("#sfzksstj").val('1');
+                      }
+            }
+
+            //展开和隐藏搜索条件
+            function showdivmk(targetid,objN){
+                var target=document.getElementById(targetid);
+                var clicktext=document.getElementById(objN)
+                      if (target.style.display=="block"){
+                          target.style.display="none";
+                          clicktext.innerHTML ="显示模块要求（ 注：字体全部变为蓝色时模块符合要求）";
+                          $("#sfzksstj").val('0');
+                      } else {
+                          target.style.display="block";
+                          clicktext.innerHTML ="隐藏模块要求（ 注：字体全部变为蓝色时模块符合要求）";
+                          $("#sfzksstj").val('1');
+                      }
+            }
+
+          //展开和隐藏搜索条件
+            function showdivxf(targetid,objN){
+                var target=document.getElementById(targetid);
+                var clicktext=document.getElementById(objN)
+                      if (target.style.display=="block"){
+                          target.style.display="none";
+                          clicktext.innerHTML ="显示学分要求";
+                          $("#sfzksstj").val('0');
+                      } else {
+                          target.style.display="block";
+                          clicktext.innerHTML ="隐藏学分要求";
+                          $("#sfzksstj").val('1');
+                      }
+            }
+
+            //展开和隐藏搜索条件
+            function showdivhj(targetid,objN){
+                var target=document.getElementById(targetid);
+                var clicktext=document.getElementById(objN)
+                      if (target.style.display=="block"){
+                          target.style.display="none";
+                          clicktext.innerHTML ="显示环节要求";
+                          $("#sfzksstj").val('0');
+                      } else {
+                          target.style.display="block";
+                          clicktext.innerHTML ="隐藏环节要求";
+                          $("#sfzksstj").val('1');
+                      }
+            }
+          //展开和隐藏搜索条件
+            function showdivxq(targetid,objN){
+                var target=document.getElementById(targetid);
+                var clicktext=document.getElementById(objN)
+                      if (target.style.display=="block"){
+                          target.style.display="none";
+                          clicktext.innerHTML ="显示详情";
+                          $("#sfzksstj").val('0');
+                      } else {
+                          target.style.display="block";
+                          clicktext.innerHTML ="隐藏详情";
+                          $("#sfzksstj").val('1');
+                      }
+            }
+
+
+            function wyzkc(kclb,kcdm) {
+//              alert(kcdm);
+//              alert(kclb);
+             var src = "/xspyfakcb/queryKclb?kclb=" + kclb+"&kcdm="+kcdm;
+             $("#wyzkclist").attr("src", src);
+             BOX_show('wyzkcDiv');
+          }
+
+
+            function addKclb(kclb,kclbmc,kcdm) {
+//             	alert(kclb);
+//             	alert(kclbmc);
+
+//             	alert(kcdm);
+            	 document.getElementById("iframename").contentWindow.addKclbs(kclb,kclbmc,kcdm);
+//             	wyzkclist.whindow.addKclbs(kclb,kclbmc,kcdm);
+          }
+
+            function removewyzkcDiv() {
+            	BOX_remove('wyzkcDiv');
+          }
+
+
+            function queryDcpyjh(xh){
+            	$("#xz_xh").val(xh);
+
+    			document.queryform.action = "/xspyfakcb/pyjhWordxin";
+    		    document.queryform.submit();
+
+
+    		}
+
+            // 提交审核
+            function proZgsqht() {
+                	document.proform11.action = "/xspyfakcb/xg";
+                         $("#proform11").ajaxSubmit(function (result) {
+                        	 queryXspyfakcbnsc();
+            });
+
+            }
+            
+            
+            $(document).ready(function(){
+         	    var wHeight =(window.innerHeight || (window.document.documentElement.clientHeight || window.document.body.clientHeight));
+        	    var wWidth = (window.innerWidth || (window.document.documentElement.clientWidth || window.document.body.clientWidth));
+        		$('#xzkcDiv').width(wWidth-50);
+        		$('#xzkcDiv').height(wHeight-50);
+        		$('#xzkclist').height(wHeight-160);
+        		$(window).resize(function(){
+        			var wHeight =(window.innerHeight || (window.document.documentElement.clientHeight || window.document.body.clientHeight));
+        	 		var wWidth = (window.innerWidth || (window.document.documentElement.clientWidth || window.document.body.clientWidth));
+        	 		$('#xzkcDiv').width(wWidth-50);
+            		$('#xzkcDiv').height(wHeight-50);
+            		$('#xzkclist').height(wHeight-160);
+        		});
+        		document.queryformfan.action="/xspyfakcb/queryXspyfanie";
+    			document.queryformfan.submit();
+        		
+            });
+
+            
+            //下载附件
+            function xzfj() {                      
+            	document.xzfjfrom.action="/grpykgb/excelDcssxx";
+          		document.xzfjfrom.submit();                       
+            }
+            
+            
+            //保存方案内
+            function bc() {       
+            	var bbh=$("#bbh_x").val();
+            	document.getElementById("iframename").contentWindow.bc(bbh);                     
+            }
+            
+            function querylike(){            	
+            	var bbh=$("#bbh_x").val();
+            	var kcdmmc=$("#kcdmmc").val();
+           		var kclbss=$("#kclbss").val();
+           		var mkmc=$("#mkmc").val();
+           		var sfbx=$("#sfbx").val();
+           		var sfczkc=$("#sfczkc").val();
+           		document.getElementById("iframename").contentWindow.querylike(bbh,kcdmmc,kclbss,mkmc,sfbx,sfczkc);     
+//             	BOX_show('loading');             	
+
+//     			document.queryformfan.submit(); 
+//     			queryXspyfakcbnsc();
+          }
+            
+          //删除方案外课程
+            function delXspyfakcb() {                 	
+            	document.getElementById("iframename").contentWindow.delXspyfakcb();                     
+            }
+          
+          //弹出加载
+            function tcjz() {                 	
+            	 BOX_show('loading');                     
+            }
+          
+            function kcnrjj(kcdm) {
+            	$("#kcnrjjkcdm").val(kcdm);
+				document.kcnrjjform.action="/xspyfakcb/queryCkkcjj";
+				$("#kcnrjjform").ajaxSubmit(function (result) {										
+					$("#kcnrzwjj").val(result.KCZWJJ);
+					$("#kcnrywjj").val(result.KCYWJJ);
+					$("#kcjjkcmc").html(result.KCMC);					
+					BOX_show('kcnrjjDiv');
+   				});             
+          }
+           
+        </script>
+    </head>
+    <body>
+ <div class="Contentbox">
+    <div class="pd10">
+
+
+
+        <div class="clr"></div>
+        <div class="butsea">
+        <form name="xzfjfrom" id="xzfjfrom" method="post" >
+               <table border="0" align="left" cellpadding="0" cellspacing="0" >
+                    <tr>
+                        <td>
+
+                            
+                            
+
+                            <div class="addlist_btn_gray"><a title="提交" class="addlist_button1"><span>提交</span></a></div>
+
+                            
+                            
+                            
+                            
+                            <!--<a title="提交" href="javascript:void('0')" class="addlist_button1"><span>提交</span></a>-->
+
+                            
+                        </td>
+                        <td>
+                        <div class=" Floatleft red">开始时间：2025-08-26——结束时间：2025-09-07。（范围内可提交个人培养计划 During this time period you can submit your personal study program.）</div>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                    <td colspan="3">
+                   <div class=" Floatleft red"> 注：课程编号以SYW开头和以E结尾的课程为英文授课课程 The courses whose code begin with SYW and end with E are taught in English</div>
+                    </td>
+                    </tr>
+                    
+<!--                       <tr> -->
+
+
+<!--                         </td> -->
+<!--                    </tr> -->
+<!--                      <tr> -->
+<!--                         <td colspan="3"> -->
+
+
+
+                                                
+<!--                         </td> -->
+<!--                    </tr> -->
+                </table>
+                </form>
+        </div>
+        <div class="clr"></div>
+        <div class="list">
+            <div class="clr"></div>
+             <div class="xfyq_top"><a href="#"  onclick="showdivxq('xqxq_x', 'xq_x')"><span id="xq_x">隐藏详情</span></a></div>
+                <div class="clr"></div>
+                <div class="xfyq_con" id="xqxq_x" style="display: block;">
+            <table cellpadding="0" cellspacing="0" border="0" width="100%" class="addlist mb10" style="border-collapse:collapse">
+                <tr>
+                    <th width="100px">版本号：</th>
+                    <td>202509</td>
+                    <th width="100px">开始执行入学年：</th>
+                    <td>2025</td>
+                    <th width="100px">方案名称：</th>
+                    <td>202509版[[03] 计算机科学与技术学院][0835]软件工程/[0201] 普通硕士(学术型学位)</td>
+                </tr>
+                <tr>                    
+                    <th width="100px">学院名称：</th>
+                    <td>[03] 计算学部</td>
+                     <th width="100px">学科名称：</th>
+                    <td>[0835]软件工程</td>
+                    <th width="100px">培养层次：</th>
+                    <td>硕士</td>
+                </tr>
+                <tr>
+                    <th width="100px">学位类型：</th>
+                    <td>学术型学位</td>
+                    <th width="100px">连读方式：</th>
+                    <td></td>
+                    <th width="100px">学生类别：</th>
+                    <td>普通硕士</td>
+                </tr>
+                <tr>                    
+                    <th width="100px">总学分要求下限：</th>
+                    <td id="zxfyq">24<span style="color:red;">（已选学分：25.5）</span><span id="zxfyq1" style="color:red;display: none">不符合要求!</span></td>
+                 	<th>模块要求上限：</th>
+                    <td id="mkyqSx"><span id="mkyqSx1" style="color:red;display: none">不符合要求!</span></td>
+                    <th>模块要求下限：</th>
+                    <td id="mkyqXx"><span id="mkyqXx1" style="color:red;display: none">不符合要求!</span></td>
+                </tr>
+            </table>
+            </div>
+            <div class="clr"></div>
+            
+            	
+            	<div class="xfyq_area mt10">
+            
+                <div class="xfyq_top"><a href="#"  onclick="showdivxf('xfyqxq', 'xfyq')"><span id="xfyq">隐藏学分要求</span></a></div>
+                <div class="xfyq_con" id="xfyqxq" style="display: block;">
+                    <table width="100%" cellspacing="0" cellpadding="0" class="dataTable" style="border-collapse:collapse">
+                        <tbody>
+                            <tr>
+                                <th>课程类别</th>
+                                <th>课程类别名称</th>
+                                <th>学分下限</th> 
+                                <th>学分上限</th>
+                                <th>已选学分</th>                                 
+                                <th>是否学分要求</th>
+<!--                                  <th>研究方向</th> -->
+                            </tr>
+                            
+                                <tr >
+                                    <td>14</td>
+                                    <td>学科核心课</td>
+                                    <td>9</td>
+                                    <td>无</td>
+                                    <td id="kclbxfyq_365697BF23D57E0CE063015BC70ABCB0">10.5<span id="kclbxfyq_365697BF23D57E0CE063015BC70ABCB01" style="color:red;display: none">不符合要求!</span></td>                                    
+                                    <td>是</td>
+
+                                </tr>
+                            
+                                <tr class="bgcol">
+                                    <td>07</td>
+                                    <td>选修课</td>
+                                    <td>8</td>
+                                    <td>无</td>
+                                    <td id="kclbxfyq_365697BF23D67E0CE063015BC70ABCB0">8<span id="kclbxfyq_365697BF23D67E0CE063015BC70ABCB01" style="color:red;display: none">不符合要求!</span></td>                                    
+                                    <td>是</td>
+
+                                </tr>
+                            
+                                <tr >
+                                    <td>12</td>
+                                    <td>必修环节</td>
+                                    <td>2</td>
+                                    <td>无</td>
+                                    <td id="kclbxfyq_365697BF23D77E0CE063015BC70ABCB0">2<span id="kclbxfyq_365697BF23D77E0CE063015BC70ABCB01" style="color:red;display: none">不符合要求!</span></td>                                    
+                                    <td>是</td>
+
+                                </tr>
+                            
+                                <tr class="bgcol">
+                                    <td>01</td>
+                                    <td>公共学位课</td>
+                                    <td>5</td>
+                                    <td>无</td>
+                                    <td id="kclbxfyq_365697BF23D87E0CE063015BC70ABCB0">5<span id="kclbxfyq_365697BF23D87E0CE063015BC70ABCB01" style="color:red;display: none">不符合要求!</span></td>                                    
+                                    <td>是</td>
+
+                                </tr>
+                            
+                        </tbody></table>
+                    <div class="clr"></div>
+                </div>
+                <div class="clr"></div>
+            </div>
+            <div class="clr"></div>
+            
+            	
+            	<div class="xfyq_area mt10">
+            
+                <div class="xfyq_top"><a href="#"  onclick="showdivyj('yjfxxq', 'yjfx')"><span id="yjfx">隐藏研究方向</span></a></div>
+                <div class="clr"></div>
+                <div class="xfyq_con" id="yjfxxq" style="display: block;">
+                    <table width="100%" cellspacing="0" cellpadding="0" class="dataTable" style="border-collapse:collapse">
+                        <tbody>
+                            <tr>
+                                <th>研究方向代码</th>
+                                <th>研究方向名称</th>
+
+                            </tr>
+                            
+                        </tbody></table>
+                </div>
+            </div>
+
+            <div class="xfyq_area mt10">
+            <div class="xfyq_top"><a href="#"  onclick="showdivkc('kcxxxq', 'kcxx')"><span id="kcxx">隐藏方案课程（注：点击课程名称可查看该课程的课程内容简介）</span></a></div>
+              <div class="clr"></div>
+                <div class="xfyq_con" id="kcxxxq" style="display: block;">
+              <div id="tabs_container">
+		  <div class="Menubox">
+            <ul>
+              <li  class="hover"><a href="javascript:void(0);" onclick="javascript:openTabs('/xspyfakcb/queryXspyfanie','0');return false;">方案内课程</a></li>
+
+              <li ><a href="javascript:void(0);" onclick="javascript:openTabs('/xspyfakcb/queryXspyfawai','1');return false;">方案外课程</a></li>
+
+            </ul>
+          </div>
+        </div>
+ <div class="clr"></div>
+                <div class="xfyq_con">
+               <div id="pyfakcnei" >
+                
+		
+				<form id="queryformfan" name="queryformfan" method="post" target="iframename">
+		<input type="hidden" name="bbh" id="bbh_x" value="202509"/>
+			<table  border="0" align="right"  cellpadding="0" cellspacing="0" >
+			               <tr>
+			                    <td >课程代码/名称：</td>
+			                    <td colspan="2">
+			                        <input  type="text" name="kcdmmc" id="kcdmmc"  value="" />&nbsp;
+			                    </td>
+			                    <td >课程类别：</td>
+			                    <td >
+			                         <select id="kclbss" name="kclbss"  style="width: 150px;" >
+			                         <option value=''>--请选择--</option>
+			                         
+			                         <option value="01" >公共学位课</option>
+			                         
+			                         <option value="02" >学科基础课</option>
+			                         
+			                         <option value="03" >学科专业课</option>
+			                         
+			                         <option value="14" >学科核心课</option>
+			                         
+			                         <option value="07" >选修课</option>
+			                         
+			                         <option value="04" >专题课程</option>
+			                         
+			                         <option value="13" >实践环节</option>
+			                         
+			                         <option value="12" >必修环节</option>
+			                         
+			                         <option value="06" >自选课</option>
+			                         
+			                         <option value="05" >补修课</option>
+			                         
+			                         <option value="08" >学术活动(硕)</option>
+			                         
+			                         <option value="09" >外语学术论文(硕)</option>
+			                         
+			                         <option value="10" >学术讲座选听(博)</option>
+			                         
+			                         <option value="11" >学术活动与学术报告(博)</option>
+			                         
+			                         </select>&nbsp;
+			                    </td>
+			                    <td >模块名称：</td>
+			                    <td colspan="2">
+			                        <input  type="text" name="mkmc" id="mkmc"  value="" />&nbsp;
+			                    </td>
+			                    <td>是否必选：</td>
+			                    <td  align="left">
+			                        <select id="sfbx" name="sfbx"  style="width: 100px;" >
+			                         <option value=''>--请选择--</option>			                       
+			                         <option value="1" >是</option>
+			                         <option value="0" >否</option>
+			                         </select>&nbsp;
+			                    </td>
+			                    <td>是否已选：</td>
+			                    <td  align="left">
+			                        <select id="sfczkc" name="sfczkc"  style="width: 100px;" >
+			                         <option value=''>--请选择--</option>			                       
+			                         <option value="1" >是</option>
+			                         <option value="0" >否</option>
+			                         </select>&nbsp;
+			                    </td>
+			                          <td>
+			                           <div class="addlist_button2 Floatright mr5">
+			                           <a href="javascript:void(0);" onclick="javascript:querylike();return false;"><span>搜&nbsp;&nbsp;索</span></a>
+			                           </div>
+			                          </td>
+			                     </tr>
+			         </table>
+		</form>
+		</div>
+		
+		 <div id="pyfakcwai" style="display: none;">
+		 
+		 <table  border="0" align="left" cellpadding="0" cellspacing="0"  >
+                          <tr>
+                            <td height="35px"> 
+                                
+                                                           
+                            </td>
+                        </tr>
+                    </table>
+                    
+                    </div>
+                    
+
+							<iframe id="iframename" name="iframename"  border="0" framespacing="0" marginheight="0" marginwidth="0" style="width: 100%; height:600px;" frameborder="0" allowTransparency="true"></iframe>
+                    <div class="clr"></div>
+                </div>
+                </div>
+            </div>
+            
+            	
+            	<div class="xfyq_area mt10">
+            
+                <div class="xfyq_top"><a href="#"  onclick="showdivmk('mkyqxq', 'mkyq')"><span id="mkyq">隐藏模块要求（ 注：字体全部变为蓝色时模块符合要求）</span></a></div>
+                <div class="xfyq_con" id="mkyqxq" style="display: block;">
+                    <table width="100%" cellspacing="0" cellpadding="0" class="dataTable" style="border-collapse:collapse">
+                        <tbody>
+                            <tr>
+                            <th>模块名称</th>
+                                <th>模块课程（注：黄色背景为已选中课程）</th>
+                                <th>关系</th>
+                                <th>是否必选</th>
+                                <th>门次要求(下限-上限)</th>
+                                <th>学分要求(下限-上限)</th>
+                                <th>必选已选</th>
+
+                                <th>研究方向</th>
+                            </tr>
+                            
+                                <tr  id="365697BF23CC7E0CE063015BC70ABCB0" >
+                                <td><font color="blue">数学课3选2</font></td>
+                                        <td width="70%" style="padding:4px;">
+                                            <table width="100%" style="border-collapse:collapse;" cellspacing="0" cellpadding="0">
+                                            
+                                            		
+                                                		<tr>
+                                                			<th><font color="blue">课程代码</font></th>
+							                                <th><font color="blue">课程名称</font></th>
+<!-- 							                                <th>开课院系名称</th> -->
+<!-- 							                                <th>开课教研室名称</th> -->
+							                                <th><font color="blue">学分</font></th>
+							                                <th><font color="blue">总学时</font></th>
+<!-- 							                                <th>课程性质</th> -->
+							                                <th><font color="blue">课程类别</font></th>
+							                                <th><font color="blue">是否必选</font></th>
+							                                <th><font color="blue">研究方向</font></th>
+                                                		</tr>
+                                                	
+                                                
+                                            
+                                            		
+                                                
+                                            
+                                            		
+                                                
+                                            
+                                            		
+                                                
+                                            
+                                            		
+                                                
+                                            
+                                            		
+                                                
+                                                    <tr >
+                                                        <td ><font color="blue">MA63008</font></td>
+                                                        <td ><font color="blue">应用随机过程</font></td>
+
+
+                                                        <td ><font color="blue">2</font></td>
+                                                        <td ><font color="blue">32</font></td>
+
+                                                        <td ><font color="blue">学科核心课</font></td>
+                                                        <!--<td>2</td>-->
+                                                        <td ><font color="blue">否</font></td>
+                                                        <td ><font color="blue"></font></td>
+                                                    </tr>
+                                                
+                                            
+                                            		
+                                                
+                                            
+                                            		
+                                                
+                                            
+                                            		
+                                                
+                                                    <tr >
+                                                        <td style="background-color:#FFFF99" ><font color="blue">CS64001</font></td>
+                                                        <td style="background-color:#FFFF99" ><font color="blue">组合优化与凸优化</font></td>
+
+
+                                                        <td style="background-color:#FFFF99" ><font color="blue">3</font></td>
+                                                        <td style="background-color:#FFFF99" ><font color="blue">48</font></td>
+
+                                                        <td style="background-color:#FFFF99" ><font color="blue">学科核心课</font></td>
+                                                        <!--<td>2</td>-->
+                                                        <td style="background-color:#FFFF99" ><font color="blue">否</font></td>
+                                                        <td style="background-color:#FFFF99" ><font color="blue"></font></td>
+                                                    </tr>
+                                                
+                                            
+                                            		
+                                                
+                                                    <tr >
+                                                        <td style="background-color:#FFFF99" ><font color="blue">MA63006</font></td>
+                                                        <td style="background-color:#FFFF99" ><font color="blue">矩阵分析</font></td>
+
+
+                                                        <td style="background-color:#FFFF99" ><font color="blue">2</font></td>
+                                                        <td style="background-color:#FFFF99" ><font color="blue">32</font></td>
+
+                                                        <td style="background-color:#FFFF99" ><font color="blue">学科核心课</font></td>
+                                                        <!--<td>1</td>-->
+                                                        <td style="background-color:#FFFF99" ><font color="blue">否</font></td>
+                                                        <td style="background-color:#FFFF99" ><font color="blue"></font></td>
+                                                    </tr>
+                                                
+                                            
+                                            		
+                                                
+                                            
+                                        </table>
+                                    </td>
+                                     <td><font color="blue">或</font></td>
+                                    <td><font color="blue">是</font></td>
+
+
+                                    <td  title="已选/要求(下限-上限)"><font color="blue">2</font>/<font color="blue">2-无</font></td>
+                                    <td  title="已选/要求(下限-上限)"><font color="blue">5</font>/<font color="blue">4-无</font></td>
+                                    <td  title="已选/要求"><font color="blue">0</font>/<font color="blue">0</font></td>
+
+                                    <td><font color="blue"></font></td>
+                                </tr>
+                            
+                                <tr class="bgcol" id="365697BF23D07E0CE063015BC70ABCB0" >
+                                <td><font color="blue">方向核心课（四选一）</font></td>
+                                        <td width="70%" style="padding:4px;">
+                                            <table width="100%" style="border-collapse:collapse;" cellspacing="0" cellpadding="0">
+                                            
+                                            		
+                                                		<tr>
+                                                			<th><font color="blue">课程代码</font></th>
+							                                <th><font color="blue">课程名称</font></th>
+<!-- 							                                <th>开课院系名称</th> -->
+<!-- 							                                <th>开课教研室名称</th> -->
+							                                <th><font color="blue">学分</font></th>
+							                                <th><font color="blue">总学时</font></th>
+<!-- 							                                <th>课程性质</th> -->
+							                                <th><font color="blue">课程类别</font></th>
+							                                <th><font color="blue">是否必选</font></th>
+							                                <th><font color="blue">研究方向</font></th>
+                                                		</tr>
+                                                	
+                                                
+                                            
+                                            		
+                                                
+                                                    <tr >
+                                                        <td style="background-color:#FFFF99" ><font color="blue">CS74015</font></td>
+                                                        <td style="background-color:#FFFF99" ><font color="blue">智能软件工程前沿</font></td>
+
+
+                                                        <td style="background-color:#FFFF99" ><font color="blue">1</font></td>
+                                                        <td style="background-color:#FFFF99" ><font color="blue">16</font></td>
+
+                                                        <td style="background-color:#FFFF99" ><font color="blue">学科核心课</font></td>
+                                                        <!--<td>2</td>-->
+                                                        <td style="background-color:#FFFF99" ><font color="blue">否</font></td>
+                                                        <td style="background-color:#FFFF99" ><font color="blue"></font></td>
+                                                    </tr>
+                                                
+                                            
+                                            		
+                                                
+                                            
+                                            		
+                                                
+                                                    <tr >
+                                                        <td ><font color="blue">CS74017</font></td>
+                                                        <td ><font color="blue">智能装备数字化设计前沿</font></td>
+
+
+                                                        <td ><font color="blue">1.5</font></td>
+                                                        <td ><font color="blue">24</font></td>
+
+                                                        <td ><font color="blue">学科核心课</font></td>
+                                                        <!--<td>2</td>-->
+                                                        <td ><font color="blue">否</font></td>
+                                                        <td ><font color="blue"></font></td>
+                                                    </tr>
+                                                
+                                            
+                                            		
+                                                
+                                            
+                                            		
+                                                
+                                            
+                                            		
+                                                
+                                                    <tr >
+                                                        <td ><font color="blue">CS64028</font></td>
+                                                        <td ><font color="blue">大数据计算技术前沿</font></td>
+
+
+                                                        <td ><font color="blue">1.5</font></td>
+                                                        <td ><font color="blue">24</font></td>
+
+                                                        <td ><font color="blue">学科核心课</font></td>
+                                                        <!--<td>1</td>-->
+                                                        <td ><font color="blue">否</font></td>
+                                                        <td ><font color="blue"></font></td>
+                                                    </tr>
+                                                
+                                            
+                                            		
+                                                
+                                            
+                                            		
+                                                
+                                            
+                                            		
+                                                
+                                            
+                                            		
+                                                
+                                                    <tr >
+                                                        <td ><font color="blue">CS74018</font></td>
+                                                        <td ><font color="blue">服务互联网前沿</font></td>
+
+
+                                                        <td ><font color="blue">1</font></td>
+                                                        <td ><font color="blue">16</font></td>
+
+                                                        <td ><font color="blue">学科核心课</font></td>
+                                                        <!--<td>2</td>-->
+                                                        <td ><font color="blue">否</font></td>
+                                                        <td ><font color="blue"></font></td>
+                                                    </tr>
+                                                
+                                            
+                                        </table>
+                                    </td>
+                                     <td><font color="blue">或</font></td>
+                                    <td><font color="blue">是</font></td>
+
+
+                                    <td  title="已选/要求(下限-上限)"><font color="blue">1</font>/<font color="blue">1-无</font></td>
+                                    <td  title="已选/要求(下限-上限)"><font color="blue">1</font>/<font color="blue">1-无</font></td>
+                                    <td  title="已选/要求"><font color="blue">0</font>/<font color="blue">0</font></td>
+
+                                    <td><font color="blue"></font></td>
+                                </tr>
+                            
+                                <tr  id="365697BF23C77E0CE063015BC70ABCB0" >
+                                <td><font >攻读博士学位必修模块</font></td>
+                                        <td width="70%" style="padding:4px;">
+                                            <table width="100%" style="border-collapse:collapse;" cellspacing="0" cellpadding="0">
+                                            
+                                            		
+                                                		<tr>
+                                                			<th><font >课程代码</font></th>
+							                                <th><font >课程名称</font></th>
+<!-- 							                                <th>开课院系名称</th> -->
+<!-- 							                                <th>开课教研室名称</th> -->
+							                                <th><font >学分</font></th>
+							                                <th><font >总学时</font></th>
+<!-- 							                                <th>课程性质</th> -->
+							                                <th><font >课程类别</font></th>
+							                                <th><font >是否必选</font></th>
+							                                <th><font >研究方向</font></th>
+                                                		</tr>
+                                                	
+                                                
+                                                    <tr >
+                                                        <td style="background-color:#FFFF99" ><font >CS74001</font></td>
+                                                        <td style="background-color:#FFFF99" ><font >先进模式识别技术</font></td>
+
+
+                                                        <td style="background-color:#FFFF99" ><font >2</font></td>
+                                                        <td style="background-color:#FFFF99" ><font >32</font></td>
+
+                                                        <td style="background-color:#FFFF99" ><font >学科核心课</font></td>
+                                                        <!--<td>2</td>-->
+                                                        <td style="background-color:#FFFF99" ><font >否</font></td>
+                                                        <td style="background-color:#FFFF99" ><font ></font></td>
+                                                    </tr>
+                                                
+                                            
+                                            		
+                                                
+                                            
+                                            		
+                                                
+                                                    <tr >
+                                                        <td ><font >CS74002</font></td>
+                                                        <td ><font >高级医学图像分析技术</font></td>
+
+
+                                                        <td ><font >2</font></td>
+                                                        <td ><font >32</font></td>
+
+                                                        <td ><font >学科核心课</font></td>
+                                                        <!--<td>2</td>-->
+                                                        <td ><font >否</font></td>
+                                                        <td ><font ></font></td>
+                                                    </tr>
+                                                
+                                            
+                                            		
+                                                
+                                            
+                                            		
+                                                
+                                                    <tr >
+                                                        <td ><font >CS74004</font></td>
+                                                        <td ><font >认知计算理论</font></td>
+
+
+                                                        <td ><font >2</font></td>
+                                                        <td ><font >32</font></td>
+
+                                                        <td ><font >学科核心课</font></td>
+                                                        <!--<td>2</td>-->
+                                                        <td ><font >否</font></td>
+                                                        <td ><font ></font></td>
+                                                    </tr>
+                                                
+                                            
+                                            		
+                                                
+                                            
+                                            		
+                                                
+                                            
+                                            		
+                                                
+                                                    <tr >
+                                                        <td ><font >CS74003</font></td>
+                                                        <td ><font >网络行为学</font></td>
+
+
+                                                        <td ><font >2</font></td>
+                                                        <td ><font >32</font></td>
+
+                                                        <td ><font >学科核心课</font></td>
+                                                        <!--<td>1</td>-->
+                                                        <td ><font >否</font></td>
+                                                        <td ><font ></font></td>
+                                                    </tr>
+                                                
+                                            
+                                            		
+                                                
+                                            
+                                            		
+                                                
+                                            
+                                            		
+                                                
+                                            
+                                        </table>
+                                    </td>
+                                     <td><font >或</font></td>
+                                    <td><font >否</font></td>
+
+
+                                    <td  title="已选/要求(下限-上限)"><font >1</font>/<font color="blue">1-无</font></td>
+                                    <td  title="已选/要求(下限-上限)"><font >2</font>/<font color="blue">-无</font></td>
+                                    <td  title="已选/要求"><font >0</font>/<font color="blue">0</font></td>
+
+                                    <td><font ></font></td>
+                                </tr>
+                            
+                        </tbody>
+                    </table>
+                    <div class="clr"></div>
+                </div>
+                <div class="clr"></div>
+            </div>
+
+
+           
+
+
+            
+            	
+            	<div class="xfyq_area mt10">
+            
+                <div class="xfyq_top"><a href="#"  onclick="showdivhj('hjyqxq', 'hjyq')"><span id="hjyq">隐藏环节要求</span></a></div>
+                <div class="xfyq_con" id="hjyqxq" style="display: block;">
+                    <table width="100%" cellspacing="0" cellpadding="0" class="dataTable" style="border-collapse:collapse">
+                        <tbody><tr>
+                                <th>环节名称</th>
+                                <th>环节要求</th>
+                                <th>备注</th>
+                            </tr>
+                            
+
+                        </tbody></table>
+                    <div class="clr"></div>
+                </div>
+                <div class="clr"></div>
+            </div>
+            <div class="clr"></div>
+        </div>
+        <div class="clr"></div>
+
+    </div>
+ </div>
+ <!--选择课程-->
+        <div id="xzkcDiv" style="display:block; width: 1100px;border: 6px solid #ddd;-webkit-box-shadow: 0px 0px 5px #000;-moz-box-shadow: 0px 0px 5px #000;box-shadow: 0px 0px 5px #000;-webkit-border-radius: 10px;-moz-border-radius: 10px;border-radius: 10px;" >
+            <form name="xzkcform" id="xzkcform" method="post" >
+                <input type="hidden" name="pyfaid" id="pyfaid" value="365697BF239C7E0CE063015BC70ABCB0"/>
+                <input type="hidden" name="xh" id="xh" value="25S003094"/>
+                <input type="hidden" name="kcdmlist" id="kcdmlist"/>
+                
+                <input type="hidden" name="kcdmmc" id="kcdmmcbc" value=""/>
+                <input type="hidden" name="kclbss" id="kclbssbc" value=""/>
+                <input type="hidden" name="mkmc" id="mkmcbc" value=""/>
+                <input type="hidden" name="sfbx" id="sfbxbc" value=""/>
+                <input type="hidden" name="sfczkc" id="sfczkcbc" value=""/>
+                <div class="popup">
+                    <div class="Floatleft Pct100 mb5">
+                        <div class="popup_left">选择课程 </div>
+                        <a href="#" class="btn_close" onclick="onClear();return false;"></a>
+                    </div>
+                    <div class="clr"></div>
+                    <table cellspacing="0" cellpadding="4" cellspacing="4" width="100%" align="center" border="0">
+                        <tr id="addxzry">
+                            <td>
+                                <div style="width:100%;" id="stuDiv" class="xzkc">
+                                    <span class="FONT16 gray"></span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="height:200px;border:none;">
+                                <iframe name="xzkclist" id="xzkclist" src="" marginwidth="0" marginheight="0" frameborder="0" width="100%" height="100%"></iframe>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="center" style="border:none;" height="35">
+                                <div class="addlist_button1 mr10" style="float:right"><a href="javascript:onClear(); "><span>取消</span></a> </div>
+                                <div class="addlist_button1 mr15" style="float:right" ><a id="_save" href="javascript:save();" title="保存" ><span>保存</span></a> </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </form>
+        </div>
+
+         <!--查看审核结果-->
+        <div id="xzkcDiv1" style="display:none; width: 700px; border: 6px solid #ddd;-webkit-box-shadow: 0px 0px 5px #000;-moz-box-shadow: 0px 0px 5px #000;box-shadow: 0px 0px 5px #000;-webkit-border-radius: 10px;-moz-border-radius: 10px;border-radius: 10px;" >
+            <form name="xzkcform1" id="xzkcform1" method="post" >
+
+                <div class="popup">
+                    <div class="Floatleft Pct100 mb5">
+                        <div class="popup_left">查看审核结果</div>
+                    </div>
+                    <div class="clr"></div>
+                    <table cellspacing="0" cellpadding="4" cellspacing="4" width="100%" align="center" border="0">
+                        <tr>
+                            <td >
+                                <iframe name="xzkclist1" id="xzkclist1" src="" marginwidth="0" marginheight="0" frameborder="0" width="100%" height="100%"></iframe>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td >
+                                <div class="addlist_button1 mr10" style="float:right"><a href="javascript:BOX_remove('xzkcDiv1'); "><span>取消</span></a> </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </form>
+        </div>
+
+              <div id="wyzkcDiv" style="display:none; width: 700px;border: 6px solid #ddd;-webkit-box-shadow: 0px 0px 5px #000;-moz-box-shadow: 0px 0px 5px #000;box-shadow: 0px 0px 5px #000;-webkit-border-radius: 10px;-moz-border-radius: 10px;border-radius: 10px;" >
+            <form name="wyzkcform" id="wyzkcform" method="post" >
+
+                <div class="popup">
+                    <div class="Floatleft Pct100 mb5">
+                        <div class="popup_left">课程类别</div>
+                        <a href="#" class="btn_close" onclick="BOX_remove('wyzkcDiv');return false;"></a>
+                    </div>
+                    <div class="clr"></div>
+                    <table cellspacing="0" cellpadding="0"   width="100%" align="center" border="0">
+
+                        <tr>
+                            <td style="height:200px;border:none;">
+                                <iframe name="wyzkclist" id="wyzkclist" src="" marginwidth="0" marginheight="0" frameborder="0" width="100%" height="400px"></iframe>
+                            </td>
+                        </tr>
+                       <tr>
+                            <td align="center" style="border:none;" height="35">
+                                <div class="addlist_button1 mr10" style="float:right"><a href="javascript:BOX_remove('wyzkcDiv'); "><span>取消</span></a> </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </form>
+        </div>
+        
+         <!--查看课程内容简介-->
+        <div id="kcnrjjDiv" style="display:none; width: 700px; border: 6px solid #ddd;-webkit-box-shadow: 0px 0px 5px #000;-moz-box-shadow: 0px 0px 5px #000;box-shadow: 0px 0px 5px #000;-webkit-border-radius: 10px;-moz-border-radius: 10px;border-radius: 10px;" >
+            <form name="kcnrjjform" id="kcnrjjform" method="post" >
+ 				<input type="hidden" name="kcdm" id="kcnrjjkcdm"/>
+                <div class="popup">
+                    <div class="Floatleft Pct100 mb5">
+                        <div class="popup_left"><span id="kcjjkcmc" style="color: red;"></span>课程内容简介</div>
+                        <a href="#" class="btn_close" onclick="BOX_remove('kcnrjjDiv');return false;"></a>
+                    </div>
+                    <div class="clr"></div>
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%" class="addlist mb10" style="border-collapse:collapse">
+                        <tr>
+                        <th style="width: 10%">中文简介</th>
+                        </tr>
+                        <tr>
+                        <td  style="height:200px;width:200px;"><textarea id="kcnrzwjj" style="width:100%;height:100%;"></textarea></td> 
+                        </tr>
+                        <tr>
+                        <th style="width: 10%">英文简介</th>
+                        </tr>
+                        <tr>
+                        <td  style="height:200px;width:200px;"><textarea id="kcnrywjj" style="width:100%;height:100%;"></textarea></td> 
+                        </tr>
+<!--                         <tr> -->
+<!--                             <td > -->
+<!--                                 <div class="addlist_button1 mr10" style="float:right"><a href="javascript:BOX_remove('kcnrjjDiv'); "><span>取消</span></a> </div> -->
+<!--                             </td> -->
+<!--                         </tr> -->
+                    </table>
+                </div>
+            </form>
+        </div>
+
+         <div id="loading" style="display:none; width: 300px; height:125px;border: 6px solid #ddd;-webkit-box-shadow: 0px 0px 5px #000;-moz-box-shadow: 0px 0px 5px #000;box-shadow: 0px 0px 5px #000;-webkit-border-radius: 10px;-moz-border-radius: 10px;border-radius: 10px;" >
+  <div class="popup">
+     <table  border="0" width="100%" cellpadding="0" cellspacing="0" >
+      <tr>
+         <td align="center" valign="middle" height="100px"><img src="/resources/style/blue/images/loading.gif" /><br /><br /><font id="message" class="FONT12 red LH30"></font></td>
+      </tr>
+     </table>
+    <div class="clr"></div>
+  </div>
+</div>
+
+ <form id="proform" name="proform" method="post">
+            <input type="hidden" name="ywdm" id="ywdm" value="YJ_PY_XSPYFAKCB"/>
+        </form>
+
+        <form id="proform11" name="proform11" method="post">
+            <input type="hidden" name="shywssbid" id="shywssbid" value=""/>
+            <input type="hidden" name="shzt" id="shzt" value="A"/>
+        </form>
+        <form id="queryform" name="queryform" method="post">
+            <input type="hidden" name="xh" id="xz_xh" />
+        </form>
+        
+        <div id="setting"> </div>
+    </body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>LangExtract 可视化结果</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .text-container {
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin: 20px 0;
+            line-height: 1.6;
+            position: relative;
+        }
+        .highlight {
+            background-color: yellow;
+            border-bottom: 2px solid orange;
+            padding: 2px 4px;
+            margin: 0 2px;
+        }
+        .emotion { background-color: #ffcccc; }
+        .character { background-color: #ccffcc; }
+        .relationship { background-color: #ccccff; }
+        .extraction-list {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .extraction-item {
+            margin: 10px 0;
+            padding: 10px;
+            border-left: 3px solid #4285f4;
+            background-color: #f9f9f9;
+        }
+        .extraction-class {
+            font-weight: bold;
+            color: #4285f4;
+        }
+        .extraction-text {
+            font-family: monospace;
+            background-color: #f0f0f0;
+            padding: 2px 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>LangExtract 提取结果可视化</h1>
+
+    <div class="text-container">
+        <h2>原文本</h2>
+        <p id="source-text">{{TEXT_CONTENT}}</p>
+    </div>
+
+    <div class="extraction-list">
+        <h2>提取的实体</h2>
+        {{EXTRACTION_ITEMS}}
+    </div>
+
+    <script>
+        // 高亮显示功能
+        function highlightText() {
+            const textElement = document.getElementById('source-text');
+            const originalText = textElement.textContent;
+            let highlightedText = originalText;
+
+            // 按长度降序排列实体，避免短匹配覆盖长匹配
+            const extractions = {{EXTRACTIONS_JSON}};
+            extractions.sort((a, b) => b.extraction_text.length - a.extraction_text.length);
+
+            // 为每个实体添加高亮
+            extractions.forEach(extraction => {
+                const searchText = extraction.extraction_text;
+                const className = extraction.extraction_class;
+                const regex = new RegExp('(' + searchText.replace(/[.*+?^${}()|[\\]\\$]/g, '\\$&') + ')', 'g');
+                highlightedText = highlightedText.replace(regex,
+                    `<span class="highlight ${className}" title="${className}: ${extraction.extraction_text}">$1</span>`);
+            });
+
+            textElement.innerHTML = highlightedText;
+        }
+
+        // 页面加载完成后执行高亮
+        document.addEventListener('DOMContentLoaded', highlightText);
+    </script>
+</body>
+</html>

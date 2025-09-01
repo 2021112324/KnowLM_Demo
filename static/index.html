@@ -1,0 +1,847 @@
+<!-- static/input.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>知识图谱抽取系统</title>
+    <meta charset="utf-8">
+    <!-- 引入 Cytoscape.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.23.0/cytoscape.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; text-align: center; }
+        .upload-section { border: 2px dashed #ccc; padding: 30px; text-align: center; margin: 20px 0; border-radius: 5px; }
+        .form-group { margin: 20px 0; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        textarea, input[type="text"], select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+        textarea { height: 150px; resize: vertical; }
+        button { background-color: #007bff; color: white; padding: 12px 30px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #0056b3; }
+        .result-section { margin-top: 30px; }
+        .loading { display: none; text-align: center; margin: 20px 0; }
+        .spinner { border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50%; width: 40px; height: 40px; animation: spin 2s linear infinite; margin: 0 auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .graph-container { width: 100%; height: 500px; border: 1px solid #ddd; margin-top: 20px; }
+        .examples { background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin: 15px 0; }
+        .example-item { cursor: pointer; padding: 5px; margin: 5px 0; background: white; border-radius: 3px; }
+        .example-item:hover { background-color: #e9ecef; }
+        /* 添加标签页样式 */
+        .tabs { display: flex; margin-bottom: 10px; }
+        .tab { padding: 10px 20px; cursor: pointer; background-color: #f0f0f0; border: 1px solid #ddd; border-bottom: none; }
+        .tab.active { background-color: #007bff; color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* 知识图谱可视化容器 */
+        .graph-wrapper {
+            position: relative;
+            height: 500px;
+        }
+
+        #cy {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 详细信息面板 */
+        .detail-panel {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 300px;
+            max-height: calc(100% - 20px);
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: none;
+            overflow-y: auto;
+        }
+
+        .detail-panel-header {
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .detail-panel-close {
+            cursor: pointer;
+            font-size: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-weight: bold;
+        }
+
+        .detail-panel-content {
+            padding: 15px;
+        }
+
+        .detail-item {
+            margin-bottom: 10px;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            margin-bottom: 3px;
+            color: #333;
+        }
+
+        .detail-value {
+            padding: 5px;
+            background-color: #f8f9fa;
+            border-radius: 3px;
+            word-break: break-all;
+        }
+
+        /* 属性列表样式 */
+        .properties-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .property-item {
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .property-item:last-child {
+            border-bottom: none;
+        }
+
+        .property-key {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .property-value {
+            color: #333;
+        }
+
+        /* 清空数据库按钮样式 */
+        .clear-db-btn {
+            background-color: #dc3545 !important;
+            margin-left: 10px;
+        }
+
+        .clear-db-btn:hover {
+            background-color: #c82333 !important;
+        }
+
+        /* 按钮组 */
+        .button-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>知识图谱抽取系统</h1>
+
+        <div class="upload-section">
+            <h2>上传文档</h2>
+            <input type="file" id="documentFile" accept=".txt,.pdf,.doc,.docx" required>
+            <div class="form-group">
+                <label for="graphTag">知识图谱标签:</label>
+                <input type="text" id="graphTag" placeholder="请输入标签名，如：project_A、document_1等">
+            </div>
+            <div class="form-group">
+                <label for="graphLevel">存储层级:</label>
+                <select id="graphLevel">
+                    <option value="DocumentLevel">文档级 (DocumentLevel)</option>
+                    <option value="DomainLevel">领域级 (DomainLevel)</option>
+                    <option value="GlobalLevel">全局级 (GlobalLevel)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="prompt">提示词 (Prompt):</label>
+            <textarea id="prompt" placeholder="请输入提示词，描述你希望抽取的知识类型...">
+# 角色
+您是一个法律文本分析专家，能够从法律法规、案件描述等文本中准确提取实体、属性和关系信息，用于构建违纪违法行为知识图谱。
+
+# 任务说明
+从各类违纪违法行为相关文本中提取构建知识图谱所需的信息，包括案件、法律法规条款、违法行为、构成要件等实体及其相互关系。
+
+# 实体
+1. 案件
+- 属性：案件编号、发生时间、涉案人员、处理结果、案件类型等
+2. 法律法规
+- 属性：法规名称、条款编号、颁布机构、生效时间、适用范围等
+3. 违法行为
+- 属性：行为类型、严重程度、所属领域、处罚方式等
+4. 构成要件
+- 属性：要件类型、具体内容、证明标准等
+5. 处罚措施
+- 属性：处罚类型、处罚程度、执行机关等
+6. 主体
+- 属性：主体类型、身份信息、责任程度等
+
+# 关系
+表现为实体间的关系，用于联系实体
+1. 违反
+- 三元组：案件 - 违反 - 法律法规
+## 2. 禁止/定义
+- 三元组：法律法规 - 禁止 - 违法行为、法律法规 - 定义 - 违法行为
+## 3. 需要/包含
+- 三元组：违法行为 - 需要 - 构成要件、违法行为 - 包含 - 构成要件
+## 4. 涉及/构成
+- 三元组：案件 - 涉及 - 违法行为、案件 - 构成 - 违法行为
+## 5. 对应/适用
+- 三元组：违法行为 - 对应 - 处罚措施、违法行为 - 适用 - 处罚措施
+## 6. 涉及/实施
+- 三元组：主体 - 涉及 - 案件、主体 - 实施 - 案件
+            </textarea>
+        </div>
+
+        <div class="form-group">
+            <label>示例数据:</label>
+            <div class="examples">
+                <div class="example-item" onclick="loadExample(1)">网络安全法案例示例</div>
+                <div class="example-item" onclick="loadExample(2)">刑法案例示例</div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="examples">示例数据 (JSON格式):</label>
+            <textarea id="examples" placeholder="请输入示例数据，帮助模型理解抽取格式...">[
+  {
+    "text": "2023年5月，某科技公司因违反《网络安全法》第45条规定，非法收集用户个人信息，被网信部门处以50万元罚款。",
+    "extractions": [
+      {
+        "extraction_class": "案件",
+        "extraction_text": "某科技公司非法收集用户个人信息",
+        "attributes": {
+          "案件编号": "网信违处字[2023]第125号",
+          "发生时间": "2023年5月",
+          "涉案人员": "某科技公司",
+          "处理结果": "罚款50万元",
+          "案件类型": "网络安全违法"
+        }
+      },
+      {
+        "extraction_class": "法律法规",
+        "extraction_text": "《网络安全法》第45条",
+        "attributes": {
+          "法规名称": "网络安全法",
+          "条款编号": "第45条",
+          "颁布机构": "全国人民代表大会常务委员会",
+          "生效时间": "2017年6月1日",
+          "适用范围": "网络运营者收集、使用个人信息"
+        }
+      },
+      {
+        "extraction_class": "关系",
+        "extraction_text": "某科技公司因违反《网络安全法》第45条规定，非法收集用户个人信息",
+        "attributes": {
+          "主体": "某科技公司非法收集用户个人信息",
+          "谓词": "违反",
+          "客体": "《网络安全法》第45条"
+        }
+      }
+    ]
+  }
+]</textarea>
+        </div>
+
+        <div class="button-group">
+            <button onclick="extractKnowledgeGraph()">抽取知识图谱</button>
+            <button class="clear-db-btn" onclick="clearDatabase()">清空图数据库</button>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>正在处理中，请稍候...</p>
+        </div>
+
+        <div class="result-section" id="resultSection" style="display: none;">
+            <h2>抽取结果</h2>
+            <div id="resultContent"></div>
+
+            <!-- 添加标签页 -->
+            <div class="tabs">
+                <div class="tab active" onclick="switchTab('text')">文本展示</div>
+                <div class="tab" onclick="switchTab('graph')">图谱可视化</div>
+            </div>
+
+            <div id="textTab" class="tab-content active">
+                <div class="graph-container" id="textGraphContainer"></div>
+            </div>
+
+            <div id="graphTab" class="tab-content">
+                <div class="graph-wrapper">
+                    <div id="cy"></div>
+                    <!-- 详细信息面板 -->
+                    <div id="detailPanel" class="detail-panel">
+                        <div class="detail-panel-header">
+                            <span>节点详细信息</span>
+                            <button class="detail-panel-close" onclick="closeDetailPanel()">×</button>
+                        </div>
+                        <div class="detail-panel-content" id="detailPanelContent">
+                            <!-- 详细信息将在这里显示 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量存储当前的cytoscape实例
+        let cyInstance = null;
+
+        // 示例数据
+        const examples = {
+            1: {
+                prompt: `
+# 角色
+您是一个法律文本分析专家，能够从法律法规、案件描述等文本中准确提取实体、属性和关系信息，用于构建违纪违法行为知识图谱。
+
+# 任务说明
+从各类违纪违法行为相关文本中提取构建知识图谱所需的信息，包括案件、法律法规条款、违法行为、构成要件等实体及其相互关系。
+
+# 实体
+1. 案件
+- 属性：案件编号、发生时间、涉案人员、处理结果、案件类型等
+2. 法律法规
+- 属性：法规名称、条款编号、颁布机构、生效时间、适用范围等
+3. 违法行为
+- 属性：行为类型、严重程度、所属领域、处罚方式等
+4. 构成要件
+- 属性：要件类型、具体内容、证明标准等
+5. 处罚措施
+- 属性：处罚类型、处罚程度、执行机关等
+6. 主体
+- 属性：主体类型、身份信息、责任程度等
+
+# 关系
+表现为实体间的关系，用于联系实体
+1. 违反
+- 三元组：案件 - 违反 - 法律法规
+## 2. 禁止/定义
+- 三元组：法律法规 - 禁止 - 违法行为、法律法规 - 定义 - 违法行为
+## 3. 需要/包含
+- 三元组：违法行为 - 需要 - 构成要件、违法行为 - 包含 - 构成要件
+## 4. 涉及/构成
+- 三元组：案件 - 涉及 - 违法行为、案件 - 构成 - 违法行为
+## 5. 对应/适用
+- 三元组：违法行为 - 对应 - 处罚措施、违法行为 - 适用 - 处罚措施
+## 6. 涉及/实施
+- 三元组：主体 - 涉及 - 案件、主体 - 实施 - 案件
+`,
+                examples: `[{
+  "text": "2023年5月，某科技公司因违反《网络安全法》第45条规定，非法收集用户个人信息，被网信部门处以50万元罚款。",
+  "extractions": [
+    {
+      "extraction_class": "案件",
+      "extraction_text": "某科技公司非法收集用户个人信息",
+      "attributes": {
+        "案件编号": "网信违处字[2023]第125号",
+        "发生时间": "2023年5月",
+        "涉案人员": "某科技公司",
+        "处理结果": "罚款50万元",
+        "案件类型": "网络安全违法"
+      }
+    },
+    {
+      "extraction_class": "法律法规",
+      "extraction_text": "《网络安全法》第45条",
+      "attributes": {
+        "法规名称": "网络安全法",
+        "条款编号": "第45条",
+        "颁布机构": "全国人民代表大会常务委员会",
+        "生效时间": "2017年6月1日",
+        "适用范围": "网络运营者收集、使用个人信息"
+      }
+    },
+    {
+      "extraction_class": "关系",
+      "extraction_text": "某科技公司因违反《网络安全法》第45条规定，非法收集用户个人信息",
+      "attributes": {
+        "主体": "某科技公司非法收集用户个人信息",
+        "谓词": "违反",
+        "客体": "《网络安全法》第45条"
+      }
+    }
+  ]
+}]`
+            },
+            2: {
+                prompt: `
+# 角色
+您是一个法律文本分析专家，能够从法律法规、案件描述等文本中准确提取实体、属性和关系信息，用于构建违纪违法行为知识图谱。
+
+# 任务说明
+从各类违纪违法行为相关文本中提取构建知识图谱所需的信息，包括案件、法律法规条款、违法行为、构成要件等实体及其相互关系。
+
+# 实体
+1. 案件
+- 属性：案件编号、发生时间、涉案人员、处理结果、案件类型等
+2. 法律法规
+- 属性：法规名称、条款编号、颁布机构、生效时间、适用范围等
+3. 违法行为
+- 属性：行为类型、严重程度、所属领域、处罚方式等
+4. 构成要件
+- 属性：要件类型、具体内容、证明标准等
+5. 处罚措施
+- 属性：处罚类型、处罚程度、执行机关等
+6. 主体
+- 属性：主体类型、身份信息、责任程度等
+
+# 关系
+表现为实体间的关系，用于联系实体
+1. 违反
+- 三元组：案件 - 违反 - 法律法规
+## 2. 禁止/定义
+- 三元组：法律法规 - 禁止 - 违法行为、法律法规 - 定义 - 违法行为
+## 3. 需要/包含
+- 三元组：违法行为 - 需要 - 构成要件、违法行为 - 包含 - 构成要件
+## 4. 涉及/构成
+- 三元组：案件 - 涉及 - 违法行为、案件 - 构成 - 违法行为
+## 5. 对应/适用
+- 三元组：违法行为 - 对应 - 处罚措施、违法行为 - 适用 - 处罚措施
+## 6. 涉及/实施
+- 三元组：主体 - 涉及 - 案件、主体 - 实施 - 案件
+`,
+                examples: `[{
+  "text": "被告人张某因故意伤害他人身体，致人重伤，其行为已构成故意伤害罪。鉴于其有自首情节，依法可以从轻处罚。",
+  "extractions": [
+    {
+      "extraction_class": "案件",
+      "extraction_text": "张某故意伤害致人重伤",
+      "attributes": {
+        "被告人": "张某",
+        "罪名": "故意伤害罪",
+        "犯罪情节": "致人重伤",
+        "量刑情节": "有自首情节"
+      }
+    },
+    {
+      "extraction_class": "关系",
+      "extraction_text": "张某因故意伤害他人身体，致人重伤",
+      "attributes": {
+        "主体": "张某",
+        "谓词": "构成",
+        "客体": "故意伤害罪"
+      }
+    }
+  ]
+}]`
+            }
+        };
+
+        function loadExample(exampleId) {
+            const example = examples[exampleId];
+            if (example) {
+                document.getElementById('prompt').value = example.prompt;
+                document.getElementById('examples').value = example.examples;
+            }
+        }
+
+        async function extractKnowledgeGraph() {
+            const fileInput = document.getElementById('documentFile');
+            const prompt = document.getElementById('prompt').value;
+            const examplesText = document.getElementById('examples').value;
+            const graphTag = document.getElementById('graphTag').value;
+            const graphLevel = document.getElementById('graphLevel').value;
+
+            if (!fileInput.files.length) {
+                alert('请选择一个文档文件');
+                return;
+            }
+
+            if (!graphTag.trim()) {
+                alert('请输入知识图谱标签');
+                return;
+            }
+
+            if (!prompt.trim()) {
+                alert('请输入提示词');
+                return;
+            }
+
+            let examplesData;
+            try {
+                examplesData = JSON.parse(examplesText);
+            } catch (e) {
+                alert('示例数据格式不正确，请检查JSON格式');
+                return;
+            }
+
+            const file = fileInput.files[0];
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('prompt', prompt);
+            formData.append('examples', JSON.stringify(examplesData));
+            formData.append('graph_tag', graphTag);
+            formData.append('graph_level', graphLevel);
+
+            // 显示加载状态
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('resultSection').style.display = 'none';
+
+            try {
+                const response = await fetch('/api/extract_kg', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.detail || '处理失败');
+                }
+
+                displayResult(result);
+            } catch (error) {
+                alert('处理失败: ' + error.message);
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+            }
+        }
+
+        async function clearDatabase() {
+            if (!confirm('确定要清空图数据库中的所有数据吗？此操作不可恢复！')) {
+                return;
+            }
+
+            // 显示加载状态
+            document.getElementById('loading').style.display = 'block';
+
+            try {
+                const response = await fetch('/api/clear_kg', {
+                    method: 'POST'
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.detail || '清空数据库失败');
+                }
+
+                alert('图数据库已成功清空！');
+            } catch (error) {
+                alert('清空数据库失败: ' + error.message);
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+            }
+        }
+
+        function displayResult(result) {
+            const resultSection = document.getElementById('resultSection');
+            const resultContent = document.getElementById('resultContent');
+            const textGraphContainer = document.getElementById('textGraphContainer');
+
+            // 显示基本信息
+            resultContent.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 15px;">
+                    <p><strong>实体数量:</strong> ${result.entities.length}</p>
+                    <p><strong>关系数量:</strong> ${result.relations.length}</p>
+                    <p><strong>验证结果:</strong> ${result.validation.is_valid ? '通过' : '未通过'}</p>
+                    <p><strong>标签:</strong> ${result.graph_tag}</p>
+                    <p><strong>层级:</strong> ${result.graph_level}</p>
+                    <button onclick="viewCustomVisualization()" style="background-color: #28a745; padding: 5px 10px; font-size: 14px; font-weight: bold; border: none; border-radius: 3px; cursor: pointer;">查看详情</button>
+                </div>
+            `;
+
+            // 创建简单的文本可视化
+            let graphHtml = '<h3>知识图谱</h3><div style="padding: 10px; max-height: 400px; overflow-y: auto;">';
+
+            // 显示实体
+            graphHtml += '<h4>实体列表:</h4><ul>';
+            result.entities.forEach(entity => {
+                const entityType = entity.label || entity.type || 'Unknown';
+                graphHtml += `<li><strong>${entity.name}</strong> (${entityType}) - ${JSON.stringify(entity.properties)}</li>`;
+            });
+            graphHtml += '</ul>';
+
+            // 显示关系
+            graphHtml += '<h4>关系列表:</h4><ul>';
+            result.relations.forEach(relation => {
+                graphHtml += `<li><strong>${relation.subject}</strong> --(${relation.predicate})--> <strong>${relation.object}</strong></li>`;
+            });
+            graphHtml += '</ul>';
+
+            graphHtml += '</div>';
+            textGraphContainer.innerHTML = graphHtml;
+
+            // 创建Cytoscape可视化
+            createCytoscapeGraph(result);
+
+            resultSection.style.display = 'block';
+        }
+
+        // 查看自定义可视化页面
+        function viewCustomVisualization() {
+            // 在新窗口中打开custom_visualization.html
+            window.open('/static/custom_visualization.html', '_blank');
+        }
+
+        function createCytoscapeGraph(data) {
+            // 清空容器
+            const container = document.getElementById('cy');
+            container.innerHTML = '';
+
+            // 准备节点和边数据
+            const elements = [];
+
+            // 创建节点ID映射，确保唯一性
+            const nodeIds = new Map();
+            let nodeIdCounter = 0;
+
+            function getNodeId(name, label) {
+                const key = `${name}__${label}`;
+                if (!nodeIds.has(key)) {
+                    nodeIds.set(key, `node_${nodeIdCounter++}`);
+                }
+                return nodeIds.get(key);
+            }
+
+            // 添加节点
+            data.entities.forEach(entity => {
+                const entityLabel = entity.label || entity.type || 'Unknown';
+                const nodeId = getNodeId(entity.name, entityLabel);
+                elements.push({
+                    data: {
+                        id: nodeId,
+                        name: entity.name,
+                        label: entityLabel,
+                        properties: entity.properties,
+                        displayLabel: entity.name.length > 15 ? entity.name.substring(0, 12) + '...' : entity.name
+                    }
+                });
+            });
+
+            // 创建名称到节点ID的映射，用于链接
+            const nameToIdMap = new Map();
+            nodeIds.forEach((id, key) => {
+                const [name] = key.split('__');
+                nameToIdMap.set(name, id);
+            });
+
+            // 添加边
+            data.relations.forEach(relation => {
+                const sourceId = nameToIdMap.get(relation.subject);
+                const targetId = nameToIdMap.get(relation.object);
+
+                if (sourceId && targetId) {
+                    elements.push({
+                        data: {
+                            id: `edge_${sourceId}_${targetId}_${relation.predicate}`,
+                            source: sourceId,
+                            target: targetId,
+                            label: relation.predicate
+                        }
+                    });
+                }
+            });
+
+            // 初始化 Cytoscape
+            cyInstance = cytoscape({
+                container: document.getElementById('cy'),
+                elements: elements,
+                style: [
+                    {
+                        selector: 'node',
+                        style: {
+                            'width': 60,
+                            'height': 60,
+                            'background-color': 'data(label)',
+                            'label': 'data(displayLabel)',
+                            'color': '#000',
+                            'text-valign': 'center',
+                            'text-halign': 'center',
+                            'font-size': '10px',
+                            'text-wrap': 'wrap',
+                            'text-max-width': '60px',
+                            'border-width': 2,
+                            'border-color': '#000'
+                        }
+                    },
+                    {
+                        selector: 'node[label="案件"]',
+                        style: { 'background-color': '#FF6B6B' }
+                    },
+                    {
+                        selector: 'node[label="主体"]',
+                        style: { 'background-color': '#4ECDC4' }
+                    },
+                    {
+                        selector: 'node[label="法律法规"]',
+                        style: { 'background-color': '#45B7D1' }
+                    },
+                    {
+                        selector: 'node[label="违法行为"]',
+                        style: { 'background-color': '#96CEB4' }
+                    },
+                    {
+                        selector: 'node[label="构成要件"]',
+                        style: { 'background-color': '#FFEAA7' }
+                    },
+                    {
+                        selector: 'node[label="处罚措施"]',
+                        style: { 'background-color': '#DDA0DD' }
+                    },
+                    {
+                        selector: 'edge',
+                        style: {
+                            'width': 2,
+                            'line-color': '#999',
+                            'target-arrow-color': '#999',
+                            'target-arrow-shape': 'triangle',
+                            'curve-style': 'bezier',
+                            'label': 'data(label)',
+                            'font-size': '8px',
+                            'text-background-color': '#fff',
+                            'text-background-opacity': 1,
+                            'text-background-padding': '3px'
+                        }
+                    },
+                    // 选中节点的样式
+                    {
+                        selector: 'node:selected',
+                        style: {
+                            'border-width': 4,
+                            'border-color': '#007bff',
+                            'background-color': 'data(type)'
+                        }
+                    }
+                ],
+                layout: {
+                    name: 'cose',
+                    animate: true,
+                    idealEdgeLength: 100,
+                    nodeOverlap: 20,
+                    spacingFactor: 1.5
+                }
+            });
+
+            // 添加点击事件显示详细信息
+            cyInstance.on('tap', 'node', function(evt){
+                const node = evt.target;
+                showNodeDetails(node);
+            });
+
+            // 添加悬停效果
+            cyInstance.on('mouseover', 'node', function(event) {
+                const node = event.target;
+                node.style('border-width', 4);
+            });
+
+            cyInstance.on('mouseout', 'node', function(event) {
+                const node = event.target;
+                node.style('border-width', 2);
+            });
+        }
+
+        // 显示节点详细信息
+        function showNodeDetails(node) {
+            const detailPanel = document.getElementById('detailPanel');
+            const detailPanelContent = document.getElementById('detailPanelContent');
+
+            // 构建详细信息内容
+            let content = `
+                <div class="detail-item">
+                    <div class="detail-label">实体名称</div>
+                    <div class="detail-value">${node.data('name')}</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">实体类型</div>
+                    <div class="detail-value">${node.data('label') || node.data('type') || 'Unknown'}</div>
+                </div>
+            `;
+
+            // 添加属性信息
+            const properties = node.data('properties');
+            if (properties && Object.keys(properties).length > 0) {
+                content += `
+                    <div class="detail-item">
+                        <div class="detail-label">属性信息</div>
+                        <div class="detail-value">
+                            <ul class="properties-list">
+                `;
+
+                for (const [key, value] of Object.entries(properties)) {
+                    content += `
+                        <li class="property-item">
+                            <span class="property-key">${key}:</span>
+                            <span class="property-value">${value}</span>
+                        </li>
+                    `;
+                }
+
+                content += `
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            } else {
+                content += `
+                    <div class="detail-item">
+                        <div class="detail-label">属性信息</div>
+                        <div class="detail-value">无属性信息</div>
+                    </div>
+                `;
+            }
+
+            detailPanelContent.innerHTML = content;
+            detailPanel.style.display = 'block';
+        }
+
+        // 关闭详细信息面板
+        function closeDetailPanel() {
+            document.getElementById('detailPanel').style.display = 'none';
+            if (cyInstance) {
+                cyInstance.nodes().unselect();
+            }
+        }
+
+        // 标签页切换功能
+        function switchTab(tabName) {
+            // 更新标签样式
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            if (tabName === 'text') {
+                document.querySelector('.tab:nth-child(1)').classList.add('active');
+                document.getElementById('textTab').classList.add('active');
+                document.getElementById('graphTab').classList.remove('active');
+            } else {
+                document.querySelector('.tab:nth-child(2)').classList.add('active');
+                document.getElementById('graphTab').classList.add('active');
+                document.getElementById('textTab').classList.remove('active');
+
+                // 重新调整Cytoscape图表大小
+                if (cyInstance) {
+                    cyInstance.resize();
+                    cyInstance.fit();
+                }
+            }
+        }
+
+        // 点击页面其他区域关闭详情面板
+        document.addEventListener('click', function(event) {
+            const detailPanel = document.getElementById('detailPanel');
+            const cyContainer = document.getElementById('cy');
+
+            if (detailPanel.style.display === 'block' &&
+                !detailPanel.contains(event.target) &&
+                !cyContainer.contains(event.target)) {
+                closeDetailPanel();
+            }
+        });
+    </script>
+</body>
+</html>
